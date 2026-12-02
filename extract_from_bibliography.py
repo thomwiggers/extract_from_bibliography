@@ -32,8 +32,7 @@ def get_items_from_bib(keys: Iterable[str], filename: Path | str) -> Iterable[Tu
         yield key, item
 
 def cleanup_item(item: str):
-    regex = re.compile(r'^\s*date\s*=', re.MULTILINE | re.IGNORECASE)
-    if not regex.findall(item):
+    if not re.search(r"^\s*date\s*=.*$", item, flags=re.MULTILINE | re.IGNORECASE):
         return item
     cleaned = []
     for line in item.split('\n'):
